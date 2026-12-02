@@ -5,27 +5,54 @@ import ChatContainer from "./ChatContainer";
 import Sponsor from "../Sponsor";
 import { ChatHistoryLoading } from "./ChatContainer/ChatHistory";
 import ResetChat from "../ResetChat";
+import ThreadsPanel from "../ThreadsPanel";
+import { useState } from "react";
 
-export default function ChatWindow({ closeChat, settings, sessionId }) {
+export default function ChatWindow({
+  closeChat,
+  settings,
+  sessionId,
+  threads = null,
+  fullscreen = false,
+  sidebarDocked = false,
+}) {
   const { chatHistory, setChatHistory, loading } = useChatHistory(
     settings,
     sessionId
   );
+  const [showThreads, setShowThreads] = useState(false);
+  // When the sidebar is docked (fullscreen, wide screen) it already lists the
+  // conversations, so the header button and overlay panel aren't needed.
+  const openThreads =
+    threads && !sidebarDocked ? () => setShowThreads(true) : null;
+  // Keep the conversation at a readable width when the window fills the page.
+  const contentWidth = fullscreen
+    ? "allm-w-full allm-max-w-[820px] allm-mx-auto"
+    : "";
+  const threadsPanel = threads && showThreads && (
+    <ThreadsPanel
+      threads={threads}
+      settings={settings}
+      onClose={() => setShowThreads(false)}
+    />
+  );
 
   if (loading) {
     return (
-      <div className="allm-flex allm-flex-col allm-h-full">
+      <div className="allm-flex allm-flex-col allm-h-full allm-relative">
         <ChatWindowHeader
           sessionId={sessionId}
           settings={settings}
           iconUrl={settings.brandImageUrl}
           closeChat={closeChat}
           setChatHistory={setChatHistory}
+          openThreads={openThreads}
+          hideBrand={sidebarDocked}
         />
         <ChatHistoryLoading />
         <div className="allm-pt-4 allm-pb-2 allm-h-fit allm-gap-y-1">
-          <SessionId />
-          <Sponsor settings={settings} />
+          <SessionId sessionId={sessionId} />
+          {!sidebarDocked && <Sponsor settings={settings} />}
         </div>
       </div>
     );
@@ -34,7 +61,8 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
   setEventDelegatorForCodeSnippets();
 
   return (
-    <div className="allm-flex allm-flex-col allm-h-full">
+    <div className="allm-flex allm-flex-col allm-h-full allm-relative">
+      {threadsPanel}
       {!settings.noHeader && (
         <ChatWindowHeader
           sessionId={sessionId}
@@ -42,22 +70,33 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
           iconUrl={settings.brandImageUrl}
           closeChat={closeChat}
           setChatHistory={setChatHistory}
+          openThreads={openThreads}
+          hideBrand={sidebarDocked}
         />
       )}
-      <div className="allm-flex-grow allm-overflow-y-auto">
+      <div className={`allm-flex-grow allm-overflow-y-auto ${contentWidth}`}>
         <ChatContainer
           sessionId={sessionId}
           settings={settings}
           knownHistory={chatHistory}
+          onHistoryChange={
+            threads
+              ? (firstUserMessage, touched) =>
+                  threads.recordActivity(sessionId, firstUserMessage, touched)
+              : null
+          }
         />
       </div>
-      <div className="allm-mt-4 allm-pb-4 allm-h-fit allm-gap-y-2 allm-z-10">
-        <Sponsor settings={settings} />
+      <div
+        className={`allm-mt-4 allm-pb-4 allm-h-fit allm-gap-y-2 allm-z-10 ${contentWidth}`}
+      >
+        {!sidebarDocked && <Sponsor settings={settings} />}
         <ResetChat
           setChatHistory={setChatHistory}
           settings={settings}
           sessionId={sessionId}
           closeChat={closeChat}
+          openThreads={openThreads}
         />
       </div>
     </div>

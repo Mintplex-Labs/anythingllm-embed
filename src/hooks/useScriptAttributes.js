@@ -31,8 +31,14 @@ const DEFAULT_SETTINGS = {
   language: "en", // language of chat interface
   sendMessageText: null, // override text for send message button
   resetChatText: null, // override text for reset chat button
+  threadsText: null, // override title of the conversations panel
+  newThreadText: null, // override text for the new conversation button
 
   // behaviors
+  layout: "widget", // or "fullscreen" - fills the page, always open, conversations docked on the left
+  container: null, // fullscreen only: CSS selector of an element to render inside instead of covering the window
+  threads: "off", // or "on" - lets visitors keep multiple conversations
+  maxThreads: 10, // max conversations kept per visitor when threads are on
   openOnLoad: "off", // or "on"
   supportEmail: null, // string of email for contact
   username: null, // The display or readable name set on a script
@@ -56,9 +62,15 @@ export default function useGetScriptAttributes() {
           "[AnythingLLM Embed Module::Abort] - Invalid script tag setup detected. Missing required parameters for boot!"
         );
 
+      const parsed = parseAndValidateEmbedSettings(embedderSettings.settings);
+      const layout = parsed.layout === "fullscreen" ? "fullscreen" : "widget";
       setSettings({
         ...DEFAULT_SETTINGS,
-        ...parseAndValidateEmbedSettings(embedderSettings.settings),
+        ...parsed,
+        layout,
+        // Fullscreen is built around the conversations sidebar, so threads
+        // are on unless the embedder explicitly sets data-threads="off".
+        threads: parsed.threads ?? (layout === "fullscreen" ? "on" : "off"),
         loaded: true,
       });
     }
@@ -71,6 +83,19 @@ export default function useGetScriptAttributes() {
 const validations = {
   _fallbacks: {
     defaultMessages: [],
+    maxThreads: 10,
+  },
+
+  maxThreads: function (value = null) {
+    const parsed = parseInt(value, 10);
+    if (isNaN(parsed) || parsed < 1) {
+      console.error(
+        "AnythingLLMEmbed",
+        "Invalid max-threads attribute value. Must be a positive number."
+      );
+      return this._fallbacks.maxThreads;
+    }
+    return Math.min(parsed, 50);
   },
 
   defaultMessages: function (value = null) {

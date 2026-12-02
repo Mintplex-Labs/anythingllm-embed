@@ -8,6 +8,17 @@ const TRANSLATIONS = {
     "session-id": "ID da sessão",
     "email-support": "Suporte por e-mail",
   },
+  threads: {
+    title: null,
+    new: null,
+    untitled: null,
+    rename: null,
+    delete: null,
+    "delete-confirm": null,
+    cancel: null,
+    close: null,
+    "limit-reached": null,
+  },
 };
 
 export default TRANSLATIONS;

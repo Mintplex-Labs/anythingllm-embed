@@ -6,6 +6,7 @@ import {
   Copy,
   DotsThreeOutlineVertical,
   Envelope,
+  List,
   X,
 } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
@@ -17,7 +18,10 @@ export default function ChatWindowHeader({
   iconUrl = null,
   closeChat,
   setChatHistory,
+  openThreads = null,
+  hideBrand = false,
 }) {
+  const { t } = useTranslation();
   const [showingOptions, setShowOptions] = useState(false);
   const menuRef = useRef();
   const buttonRef = useRef();
@@ -50,12 +54,27 @@ export default function ChatWindowHeader({
       className="allm-flex allm-items-center allm-relative allm-rounded-t-2xl"
       id="anything-llm-header"
     >
+      {openThreads && (
+        <div className="allm-absolute allm-left-0 allm-flex allm-items-center allm-px-[22px]">
+          <button
+            type="button"
+            onClick={openThreads}
+            className="allm-bg-transparent hover:allm-cursor-pointer allm-border-none hover:allm-bg-gray-100 allm-rounded-sm allm-text-slate-800/60"
+            aria-label={settings.threadsText || t("threads.title")}
+            title={settings.threadsText || t("threads.title")}
+          >
+            <List size={20} weight="bold" />
+          </button>
+        </div>
+      )}
       <div className="allm-flex allm-justify-center allm-items-center allm-w-full allm-h-[76px]">
-        <img
-          style={{ maxWidth: 48, maxHeight: 48 }}
-          src={iconUrl ?? AnythingLLMIcon}
-          alt={iconUrl ? "Brand" : "AnythingLLM Logo"}
-        />
+        {!hideBrand && (
+          <img
+            style={{ maxWidth: 48, maxHeight: 48 }}
+            src={iconUrl ?? AnythingLLMIcon}
+            alt={iconUrl ? "Brand" : "AnythingLLM Logo"}
+          />
+        )}
       </div>
       <div className="allm-absolute allm-right-0 allm-flex allm-gap-x-1 allm-items-center allm-px-[22px]">
         {settings.loaded && (
@@ -69,14 +88,16 @@ export default function ChatWindowHeader({
             <DotsThreeOutlineVertical size={20} weight="fill" />
           </button>
         )}
-        <button
-          type="button"
-          onClick={closeChat}
-          className="allm-bg-transparent hover:allm-cursor-pointer allm-border-none hover:allm-bg-gray-100 allm-rounded-sm allm-text-slate-800/60"
-          aria-label="Close"
-        >
-          <X size={20} weight="bold" />
-        </button>
+        {closeChat && (
+          <button
+            type="button"
+            onClick={closeChat}
+            className="allm-bg-transparent hover:allm-cursor-pointer allm-border-none hover:allm-bg-gray-100 allm-rounded-sm allm-text-slate-800/60"
+            aria-label="Close"
+          >
+            <X size={20} weight="bold" />
+          </button>
+        )}
       </div>
       <OptionsMenu
         settings={settings}

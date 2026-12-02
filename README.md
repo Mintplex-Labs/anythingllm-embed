@@ -107,9 +107,21 @@ REQUIRED data attributes:
 
 - `data-reset-chat-text` — Override the text shown on the reset chat button.
 
+- `data-threads-text` — Override the title of the conversations panel (only used when `data-threads="on"`). Defaults to "Conversations".
+
+- `data-new-thread-text` — Override the text of the new conversation button (only used when `data-threads="on"`). Defaults to "New chat".
+
 **Behavior Overrides**
 
 - `data-open-on-load` — Once loaded, open the chat as default. It can still be closed by the user. To enable set this attribute to `on`. All other values will be ignored.
+
+- `data-layout` — Set to `fullscreen` to render the chat as a full page instead of a floating widget: it fills the viewport, is always open (no launcher or close button), and shows the conversation list as a sidebar on the left (on screens narrower than 768px the list opens from a menu button instead). Conversations are on by default in this layout; set `data-threads="off"` to hide them. `data-position`, `data-window-width`, `data-window-height` and `data-open-on-load` are ignored in this layout. Defaults to `widget`.
+
+- `data-container` — Only used when `data-layout="fullscreen"`. A CSS selector (e.g. `#chat-area`) for an element on your page that the chat should fill, instead of covering the whole window. Size that element yourself (e.g. `height: calc(100vh - 120px)` to leave room for a header and footer). If the element is not found when the script loads, the chat covers the window as usual.
+
+- `data-threads` — Let visitors keep multiple conversations and switch between them from a menu in the header (or a "Conversations" link in the footer when `data-no-header` is set). Each conversation is its own chat session; the list is stored in the visitor's browser. An existing session is kept as the first conversation. To enable set this attribute to `on`. Defaults to `off` (`on` when `data-layout="fullscreen"`).
+
+- `data-max-threads` — Maximum number of conversations a visitor can keep when `data-threads="on"`. Once reached, a conversation must be deleted before a new one can be started. Must be a number between 1 and 50. Defaults to `10`. Note: `max_chats_per_session` on the embed applies to each conversation separately, so use `max_chats_per_day` to cap total usage.
 
 - `data-show-thoughts` — Allow users to see the AI's thought process, if applicable, in responses. If set to "false", users will only see a static "Thinking" indication without the explict thought content. If "true" the user will see the full thought content as well as the real response. Defaults to "false".
 

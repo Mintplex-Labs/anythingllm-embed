@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import ChatHistory from "./ChatHistory";
 import PromptInput from "./PromptInput";
 import handleChat from "@/utils/chat";
@@ -9,10 +9,23 @@ export default function ChatContainer({
   sessionId,
   settings,
   knownHistory = [],
+  onHistoryChange = null,
 }) {
   const [message, setMessage] = useState("");
   const [loadingResponse, setLoadingResponse] = useState(false);
   const [chatHistory, setChatHistory] = useState(knownHistory);
+  const initialLength = useRef(chatHistory.length);
+
+  // Lets the threads list title and sort conversations. `touched` is false
+  // for the history loaded on mount so just viewing a thread doesn't reorder it.
+  useEffect(() => {
+    if (!onHistoryChange) return;
+    const firstUserMessage =
+      chatHistory.find((msg) => msg.role === "user")?.content ?? null;
+    const touched = chatHistory.length !== initialLength.current;
+    initialLength.current = chatHistory.length;
+    onHistoryChange(firstUserMessage, touched);
+  }, [chatHistory.length]);
 
   // Resync history if the ref to known history changes
   // eg: cleared.
