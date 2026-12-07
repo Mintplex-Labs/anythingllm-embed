@@ -16,8 +16,6 @@ const DEFAULT_SETTINGS = {
   brandImageUrl: null, // will be forced into 100x50px container
   greeting: null, // empty chat window greeting.
   buttonColor: "#262626", // must be hex color code
-  userBgColor: "#2C2F35", // user text bubble color
-  assistantBgColor: "#2563eb", // assistant text bubble color
   noSponsor: null, // Shows sponsor in footer of chat
   sponsorText: "Powered by AnythingLLM", // default sponsor text
   sponsorLink: "https://anythingllm.com", // default sponsor link
@@ -34,6 +32,7 @@ const DEFAULT_SETTINGS = {
 
   // behaviors
   openOnLoad: "off", // or "on"
+  threads: "on", // or "off" to keep visitors to a single chat
   supportEmail: null, // string of email for contact
   username: null, // The display or readable name set on a script
   defaultMessages: [], // list of strings for default messages.

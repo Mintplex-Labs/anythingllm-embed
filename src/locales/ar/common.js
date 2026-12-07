@@ -1,8 +1,21 @@
 // Anything with "null" requires a translation. Contribute to translation via a PR!
 const TRANSLATIONS = {
   chat: {
-    "send-message": null,
-    "reset-chat": null,
+    "send-message": "إرسال رسالة",
+    "reset-chat": "إعادة تعيين الدردشة",
+    "close-chat": "إغلاق الدردشة",
+    "message-copied": "تم النسخ!",
+    "session-id": "معرّف الجلسة",
+    "email-support": "دعم البريد الإلكتروني",
+    "good-response": "استجابة جيدة",
+    "copy-response": "نسخ الرد",
+  },
+  threads: {
+    title: null,
+    new: null,
+    close: null,
+    delete: null,
+    "delete-confirm": null,
   },
 };
 

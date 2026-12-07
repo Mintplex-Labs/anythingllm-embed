@@ -25,9 +25,11 @@ _by using the AnythingLLM embedded chat widget you are responsible for securing 
 
 - `cd embed` from the root of the repo
 - `yarn` to install all dev and script dependencies
-- `yarn dev` to boot up an example HTML page to use the chat embed widget.
+- `yarn dev` to boot up the development page at `http://localhost:3080`.
 
-While in development mode (`yarn dev`) the script will rebuild on any changes to files in the `src` directory. Ensure that the required keys for the development embed are accurate and set.
+While in development mode (`yarn dev`) the script will rebuild on any changes to files in the `src` directory.
+
+The development page is a gallery of widget layouts. Enter an embed ID from your AnythingLLM instance, then step through layouts covering positions, colors, white-labeling, window sizes and more. Add a layout by editing the `LAYOUTS` list in `index.html`.
 
 `yarn build` will compile and minify your build of the script. You can then host and link your built script wherever you like.
 
@@ -71,9 +73,9 @@ REQUIRED data attributes:
 
 - `data-button-color` — The chat bubble background color shown when chat is closed. Value must be hex color code.
 
-- `data-user-bg-color` — The background color of the user chat bubbles when chatting. Value must be hex color code.
+- `data-user-bg-color` — The background color of the user chat bubbles, send button, and suggested message buttons when chatting. Value must be hex color code. Text color is picked automatically to stay readable.
 
-- `data-assistant-bg-color` — The background color of the assistant response chat bubbles when chatting. Value must be hex color code.
+- `data-assistant-bg-color` — The background color of the assistant response chat bubbles when chatting. Value must be hex color code. If unset, assistant responses are shown without a bubble.
 
 - `data-brand-image-url` — URL to image that will be show at the top of the chat when chat is open.
 
@@ -91,7 +93,7 @@ REQUIRED data attributes:
 
 - `data-assistant-name` - Set the chat assistant name that appears above each chat message. Default `AnythingLLM Chat Assistant`
 
-- `data-assistant-icon` - Set the icon of the chat assistant.
+- `data-assistant-icon` - Set the icon of the chat assistant. Falls back to `data-brand-image-url` when unset.
 
 - `data-window-height` - Set the chat window height. **must include CSS suffix:** `px`,`%`,`rem`
 
@@ -105,13 +107,15 @@ REQUIRED data attributes:
 
 - `data-send-message-text` — Override the placeholder text in the message input field.
 
-- `data-reset-chat-text` — Override the text shown on the reset chat button.
+- `data-reset-chat-text` — Override the text shown on the reset chat button. Only applies when `data-threads` is `off`; otherwise the button starts a new chat.
 
 **Behavior Overrides**
 
 - `data-open-on-load` — Once loaded, open the chat as default. It can still be closed by the user. To enable set this attribute to `on`. All other values will be ignored.
 
 - `data-show-thoughts` — Allow users to see the AI's thought process, if applicable, in responses. If set to "false", users will only see a static "Thinking" indication without the explict thought content. If "true" the user will see the full thought content as well as the real response. Defaults to "false".
+
+- `data-threads` — Visitors can keep multiple chats by default. A menu button next to the brand logo in the header opens a list of the visitor's chats, where they can switch between them, start a new one, or delete one. Each chat is named after its first message. The list is kept in the visitor's browser, so it does not follow them to another device. Each chat is its own session, so the embed's per-session chat limit applies to each chat separately. Set this attribute to `off` to keep visitors to a single chat that they can reset.
 
 - `data-support-email` — Shows a support email that the user can used to draft an email via the "three dot" menu in the top right. Option will not appear if it is not set.
 
