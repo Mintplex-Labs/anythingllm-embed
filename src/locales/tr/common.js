@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "Yanıtı kopyala",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "Sohbetler",
+    new: "Yeni sohbet",
+    close: "Kapat",
+    delete: "Sohbeti sil",
+    "delete-confirm": "Silinsin mi?",
   },
 };
 

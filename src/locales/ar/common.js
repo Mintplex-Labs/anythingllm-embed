@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "نسخ الرد",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "المحادثات",
+    new: "محادثة جديدة",
+    close: "إغلاق",
+    delete: "حذف المحادثة",
+    "delete-confirm": "حذف؟",
   },
 };
 

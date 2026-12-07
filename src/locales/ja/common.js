@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "回答をコピー",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "チャット",
+    new: "新しいチャット",
+    close: "閉じる",
+    delete: "チャットを削除",
+    "delete-confirm": "削除しますか？",
   },
 };
 

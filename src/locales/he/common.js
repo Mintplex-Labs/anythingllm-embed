@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "העתקת התגובה",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "צ'אטים",
+    new: "צ'אט חדש",
+    close: "סגור",
+    delete: "מחק צ'אט",
+    "delete-confirm": "למחוק?",
   },
 };
 

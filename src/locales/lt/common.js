@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "Kopijuoti atsakymą",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "Pokalbiai",
+    new: "Naujas pokalbis",
+    close: "Uždaryti",
+    delete: "Ištrinti pokalbį",
+    "delete-confirm": "Ištrinti?",
   },
 };
 
