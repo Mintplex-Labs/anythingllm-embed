@@ -107,13 +107,15 @@ REQUIRED data attributes:
 
 - `data-send-message-text` — Override the placeholder text in the message input field.
 
-- `data-reset-chat-text` — Override the text shown on the reset chat button.
+- `data-reset-chat-text` — Override the text shown on the reset chat button. Only applies when `data-threads` is `off`; otherwise the button starts a new chat.
 
 **Behavior Overrides**
 
 - `data-open-on-load` — Once loaded, open the chat as default. It can still be closed by the user. To enable set this attribute to `on`. All other values will be ignored.
 
 - `data-show-thoughts` — Allow users to see the AI's thought process, if applicable, in responses. If set to "false", users will only see a static "Thinking" indication without the explict thought content. If "true" the user will see the full thought content as well as the real response. Defaults to "false".
+
+- `data-threads` — Visitors can keep multiple chats by default. A menu button next to the brand logo in the header opens a list of the visitor's chats, where they can switch between them, start a new one, or delete one. Each chat is named after its first message. The list is kept in the visitor's browser, so it does not follow them to another device. Each chat is its own session, so the embed's per-session chat limit applies to each chat separately. Set this attribute to `off` to keep visitors to a single chat that they can reset.
 
 - `data-support-email` — Shows a support email that the user can used to draft an email via the "three dot" menu in the top right. Option will not appear if it is not set.
 

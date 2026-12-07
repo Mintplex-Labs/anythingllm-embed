@@ -1,9 +1,11 @@
 import useGetScriptAttributes from "@/hooks/useScriptAttributes";
 import useSessionId from "@/hooks/useSessionId";
+import useThreads from "@/hooks/useThreads";
 import useOpenChat from "@/hooks/useOpen";
 import Head from "@/components/Head";
 import OpenButton from "@/components/OpenButton";
 import ChatWindow from "./components/ChatWindow";
+import ThreadsDrawer from "@/components/ThreadsDrawer";
 import { useEffect, useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import i18next from "@/i18n";
@@ -11,8 +13,10 @@ import i18next from "@/i18n";
 export default function App() {
   const { isChatOpen, toggleOpenChat } = useOpenChat();
   const embedSettings = useGetScriptAttributes();
-  const sessionId = useSessionId();
+  const [sessionId, switchSession] = useSessionId();
+  const threads = useThreads(embedSettings, sessionId, switchSession);
   const [closing, setClosing] = useState(false);
+  const [showThreads, setShowThreads] = useState(false);
 
   useEffect(() => {
     if (embedSettings.openOnLoad === "on") {
@@ -42,6 +46,7 @@ export default function App() {
   const windowHeight = embedSettings.windowHeight ?? "700px";
 
   const closeChat = () => {
+    setShowThreads(false);
     // Without motion there is no animation end to wait for.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
       return toggleOpenChat(false);
@@ -73,9 +78,20 @@ export default function App() {
         >
           {isChatOpen && (
             <ChatWindow
+              key={sessionId}
               closeChat={closeChat}
               settings={embedSettings}
               sessionId={sessionId}
+              threads={threads}
+              openThreads={() => setShowThreads(true)}
+            />
+          )}
+          {isChatOpen && threads.enabled && (
+            <ThreadsDrawer
+              open={showThreads}
+              onClose={() => setShowThreads(false)}
+              threads={threads}
+              settings={embedSettings}
             />
           )}
         </div>

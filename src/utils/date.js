@@ -48,3 +48,30 @@ export function formatDay(sentAt) {
     return "";
   }
 }
+
+/**
+ * Formats when a thread was last active, getting coarser with age: the time
+ * for today, the weekday within the last week, and the date before that.
+ * @param {number} timestamp - unix timestamp in milliseconds
+ * @returns {string}
+ */
+export function formatRecent(timestamp) {
+  if (!timestamp) return "";
+
+  try {
+    const date = new Date(timestamp);
+    const locale = resolveLocale();
+    const age = Date.now() - timestamp;
+    const DAY = 24 * 60 * 60 * 1000;
+    if (date.toDateString() === new Date().toDateString())
+      return date.toLocaleTimeString(locale, {
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    if (age < 7 * DAY)
+      return date.toLocaleDateString(locale, { weekday: "short" });
+    return date.toLocaleDateString(locale, { month: "short", day: "numeric" });
+  } catch (e) {
+    return "";
+  }
+}
