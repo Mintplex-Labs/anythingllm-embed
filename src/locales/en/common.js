@@ -9,6 +9,13 @@ const TRANSLATIONS = {
     "good-response": "Good response",
     "copy-response": "Copy response",
   },
+  threads: {
+    title: "Chats",
+    new: "New chat",
+    close: "Close",
+    delete: "Delete chat",
+    "delete-confirm": "Delete?",
+  },
 };
 
 export default TRANSLATIONS;

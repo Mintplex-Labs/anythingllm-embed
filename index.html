@@ -47,6 +47,8 @@
     };
     const asset = (file) => new URL(`/dev-assets/${file}`, location.href).toString();
 
+    const KITCHEN_SINK = { "open-on-load": "on", position: "bottom-left", "brand-image-url": asset("brand-logo.svg"), "assistant-icon": asset("assistant-icon.svg"), "assistant-name": "Acme Helper", "user-bg-color": "#7c3aed", "assistant-bg-color": "#f1f5f9", "button-color": "#7c3aed", "chat-icon": "magic", "support-email": "support@example.com", "sponsor-text": "Powered by Acme", "sponsor-link": "https://example.com", greeting: "Hi! Ask me anything about Acme.", "default-messages": "What is Acme?, How do I get started?", "show-thoughts": "true", "window-width": "420px", "window-height": "640px" };
+
     // [name, what the layout sets up, data-* attributes without the data- prefix]
     const LAYOUTS = [
       ["default", "No options beyond opening on load.", { "open-on-load": "on" }],
@@ -54,21 +56,24 @@
       ["bottom-left", "Anchored bottom-left.", { "open-on-load": "on", position: "bottom-left" }],
       ["top-right", "Anchored top-right.", { "open-on-load": "on", position: "top-right" }],
       ["top-left", "Anchored top-left.", { "open-on-load": "on", position: "top-left" }],
-      ["no-header", "Header hidden.", { "open-on-load": "on", "no-header": "true" }],
+      ["no-header", "Header hidden. New chat and the list of chats move to the footer.", { "open-on-load": "on", "no-header": "true" }],
       ["dark-colors", "Dark user and assistant colors, with suggested messages.", { "open-on-load": "on", "user-bg-color": "#7c3aed", "assistant-bg-color": "#0f766e", "button-color": "#7c3aed", "default-messages": "What can you do?, Tell me a joke" }],
       ["light-colors", "Light user and assistant colors, with suggested messages.", { "open-on-load": "on", "user-bg-color": "#fde047", "assistant-bg-color": "#e0f2fe", "default-messages": "What can you do?, Tell me a joke" }],
       ["short-hex", "3-digit hex colors.", { "open-on-load": "on", "user-bg-color": "#f80", "assistant-bg-color": "#def" }],
       ["white-label", "Brand image, custom assistant name and icon, no sponsor.", { "open-on-load": "on", "brand-image-url": asset("brand-logo.svg"), "assistant-icon": asset("assistant-icon.svg"), "assistant-name": "Acme Helper", "no-sponsor": "true" }],
       ["brand-only", "Brand image without an assistant icon.", { "open-on-load": "on", "brand-image-url": asset("brand-logo.svg") }],
       ["sponsor-support", "Custom sponsor text and link, and a support email in the options menu.", { "open-on-load": "on", "sponsor-text": "Powered by Acme", "sponsor-link": "https://example.com", "support-email": "support@example.com" }],
-      ["greeting-suggestions", "Custom greeting and suggested messages. Reset the chat to see the empty state.", { "open-on-load": "on", greeting: "Hi! Ask me anything about Acme.", "default-messages": "What is Acme?, How do I get started?, A much longer suggested message that should wrap onto a second line cleanly" }],
-      ["text-overrides", "Custom input placeholder and reset chat text.", { "open-on-load": "on", "send-message-text": "Ask Acme...", "reset-chat-text": "Start over" }],
+      ["greeting-suggestions", "Custom greeting and suggested messages. Start a new chat to see the empty state.", { "open-on-load": "on", greeting: "Hi! Ask me anything about Acme.", "default-messages": "What is Acme?, How do I get started?, A much longer suggested message that should wrap onto a second line cleanly" }],
+      ["text-overrides", "Custom input placeholder and reset chat text. Reset chat replaces new chat with threads off.", { "open-on-load": "on", threads: "off", "send-message-text": "Ask Acme...", "reset-chat-text": "Start over" }],
       ["text-size-18", "Message text size of 18px.", { "open-on-load": "on", "text-size": "18" }],
       ["small-window", "300px by 420px window.", { "open-on-load": "on", "window-width": "300px", "window-height": "420px" }],
       ["large-window", "640px by 90% window.", { "open-on-load": "on", "window-width": "640px", "window-height": "90%" }],
       ["show-thoughts", "Thoughts shown. Needs a reasoning model on the embed's workspace.", { "open-on-load": "on", "show-thoughts": "true" }],
       ["language-es", "Spanish interface.", { "open-on-load": "on", language: "es" }],
-      ["kitchen-sink", "Most options at once, anchored bottom-left.", { "open-on-load": "on", position: "bottom-left", "brand-image-url": asset("brand-logo.svg"), "assistant-icon": asset("assistant-icon.svg"), "assistant-name": "Acme Helper", "user-bg-color": "#7c3aed", "assistant-bg-color": "#f1f5f9", "button-color": "#7c3aed", "chat-icon": "magic", "support-email": "support@example.com", "sponsor-text": "Powered by Acme", "sponsor-link": "https://example.com", greeting: "Hi! Ask me anything about Acme.", "default-messages": "What is Acme?, How do I get started?", "show-thoughts": "true", "window-width": "420px", "window-height": "640px" }],
+      ["threads-off", "A single chat, with reset chat in place of the list of chats.", { "open-on-load": "on", threads: "off" }],
+      ["threads-off-no-header", "A single chat with the header hidden.", { "open-on-load": "on", threads: "off", "no-header": "true" }],
+      ["kitchen-sink", "Most options at once, anchored bottom-left.", KITCHEN_SINK],
+      ["kitchen-sink-threads-off", "The kitchen sink with a single chat.", { ...KITCHEN_SINK, threads: "off" }],
     ];
 
     function loadConfig() {

@@ -10,6 +10,13 @@ const TRANSLATIONS = {
     "good-response": "Phản hồi tốt",
     "copy-response": "Sao chép câu trả lời",
   },
+  threads: {
+    title: null,
+    new: null,
+    close: null,
+    delete: null,
+    "delete-confirm": null,
+  },
 };
 
 export default TRANSLATIONS;

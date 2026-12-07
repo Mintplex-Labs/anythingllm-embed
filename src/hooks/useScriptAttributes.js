@@ -32,6 +32,7 @@ const DEFAULT_SETTINGS = {
 
   // behaviors
   openOnLoad: "off", // or "on"
+  threads: "on", // or "off" to keep visitors to a single chat
   supportEmail: null, // string of email for contact
   username: null, // The display or readable name set on a script
   defaultMessages: [], // list of strings for default messages.

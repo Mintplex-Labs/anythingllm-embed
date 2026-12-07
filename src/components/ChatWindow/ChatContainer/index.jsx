@@ -10,11 +10,24 @@ export default function ChatContainer({
   settings,
   knownHistory = [],
   onScrolled,
+  threads,
 }) {
   const [message, setMessage] = useState("");
   const [loadingResponse, setLoadingResponse] = useState(false);
   const [chatHistory, setChatHistory] = useState(knownHistory);
   const streamCtrl = useRef(null);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    threads.record(sessionId, chatHistory);
+  }, [chatHistory]);
 
   // Resync history if the ref to known history changes
   // eg: cleared.
@@ -126,6 +139,9 @@ export default function ChatContainer({
         },
         ctrl
       );
+      // The visitor switched threads or closed the chat before the reply ended.
+      if (!mounted.current && !ctrl.signal.aborted)
+        threads.markUnread(sessionId, _chatHistory.at(-1)?.content);
       setLoadingResponse(false);
       return;
     }

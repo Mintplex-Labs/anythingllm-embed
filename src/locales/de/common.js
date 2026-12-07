@@ -10,6 +10,13 @@ const TRANSLATIONS = {
     "good-response": "Gute Antwort",
     "copy-response": "Antwort kopieren",
   },
+  threads: {
+    title: null,
+    new: null,
+    close: null,
+    delete: null,
+    "delete-confirm": null,
+  },
 };
 
 export default TRANSLATIONS;
