@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "응답 복사",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "채팅",
+    new: "새 채팅",
+    close: "닫기",
+    delete: "채팅 삭제",
+    "delete-confirm": "삭제할까요?",
   },
 };
 

@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "کپی پاسخ",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "چت‌ها",
+    new: "چت جدید",
+    close: "بستن",
+    delete: "حذف چت",
+    "delete-confirm": "حذف شود؟",
   },
 };
 

@@ -11,11 +11,11 @@ const TRANSLATIONS = {
     "copy-response": "Sao chép câu trả lời",
   },
   threads: {
-    title: null,
-    new: null,
-    close: null,
-    delete: null,
-    "delete-confirm": null,
+    title: "Cuộc trò chuyện",
+    new: "Trò chuyện mới",
+    close: "Đóng",
+    delete: "Xóa trò chuyện",
+    "delete-confirm": "Xóa?",
   },
 };
 

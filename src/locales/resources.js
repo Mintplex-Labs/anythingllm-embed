@@ -33,6 +33,7 @@ import Arabic from "./ar/common.js";
 import Danish from "./da/common.js";
 import Japanese from "./ja/common.js";
 import Lithuanian from "./lt/common.js";
+import Hungarian from "./hu/common.js";
 
 export const defaultNS = "common";
 export const resources = {
@@ -92,5 +93,8 @@ export const resources = {
   },
   lt: {
     common: Lithuanian,
+  },
+  hu: {
+    common: Hungarian,
   },
 };
