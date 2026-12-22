@@ -1,5 +1,6 @@
 import HistoricalMessage from "./HistoricalMessage";
 import PromptReply from "./PromptReply";
+import RetentionRemovedMessage from "./RetentionRemovedMessage";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowDown, CircleNotch } from "@phosphor-icons/react";
 import { embedderSettings } from "@/main";
@@ -118,6 +119,15 @@ export default function ChatHistory({
                       setThoughtsExpanded(index, expanded)
                     }
                   />
+                </Fragment>
+              );
+            }
+
+            if (props.retentionRemoved) {
+              return (
+                <Fragment key={index}>
+                  <DayDivider history={history} index={index} />
+                  <RetentionRemovedMessage role={props.role} />
                 </Fragment>
               );
             }

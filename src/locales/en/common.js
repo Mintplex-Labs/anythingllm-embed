@@ -8,6 +8,10 @@ const TRANSLATIONS = {
     "email-support": "Email Support",
     "good-response": "Good response",
     "copy-response": "Copy response",
+    "prompt-removed":
+      "This prompt was removed due to your admin's retention policy.",
+    "response-removed":
+      "This chat was removed due to your admin's retention policy.",
   },
   threads: {
     title: "Chats",
